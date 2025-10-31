@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Set timezone to Eastern Time (New York)
+TIMEZONE="America/New_York"
+
+# Check current timezone
+CURRENT_TZ=$(systemsetup -gettimezone | awk -F": " '{print $2}')
+
+if [ "$CURRENT_TZ" != "$TIMEZONE" ]; then
+    echo "Changing timezone from $CURRENT_TZ to $TIMEZONE..."
+    systemsetup -settimezone "$TIMEZONE"
+else
+    echo "Timezone is already set to $TIMEZONE."
+fi
+
+# Verify
+systemsetup -gettimezone
+
+exit 0
